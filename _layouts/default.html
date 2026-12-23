@@ -7,6 +7,53 @@
   <meta name="theme-color" content="#f7f7f2">
   <title>{% if page.title and page.title != "Home" %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.math %}
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: {'[+]': [['
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main" class="shell page-content">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+      <a href="https://github.com/{{ site.github_username | escape }}">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
+, '
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main" class="shell page-content">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+      <a href="https://github.com/{{ site.github_username | escape }}">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
+]]},
+        tags: 'ams'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+  {% endif %}
+  {% if page.plotly %}
+  <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+  {% for script in page.plot_scripts %}
+  <script defer src="{{ script | relative_url }}"></script>
+  {% endfor %}
+  {% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

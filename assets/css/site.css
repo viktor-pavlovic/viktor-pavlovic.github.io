@@ -104,3 +104,20 @@ h3 {font-size:1.2rem}
   .empty-state{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Technical writing */
+.prose figure {margin:1.9rem 0}
+.prose figcaption {color:var(--muted);font-size:.88rem;margin-top:.7rem;line-height:1.5}
+.prose mjx-container[display="true"] {max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.25rem}
+.prose table {display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
+.prose th,.prose td {padding:.7rem .9rem;text-align:left;border:1px solid var(--line)}
+.prose th {background:var(--accent-light)}
+.plot-panel {border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:18px;min-width:0;overflow:hidden}
+.plot-controls {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.95rem}
+.plot-controls label {font-weight:600}
+.plot-controls input[type="range"] {accent-color:var(--accent);width:min(220px,100%);min-height:32px}
+.plot-controls output {color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+.plot-container {width:100%;min-width:0;height:370px}
+.plot-status {font-size:.9rem;color:var(--muted);padding:1rem 0;margin:0}
+.plot-container:empty {height:0}
+@media(max-width:640px){.plot-panel{padding:10px}.plot-container{height:310px}.plot-controls{gap:4px 10px}}
