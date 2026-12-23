@@ -1,0 +1,17 @@
+title: Viktor Pavlovic
+description: Personal website, projects, CV and writing.
+url: "https://viktor-pavlovic.github.io"
+baseurl: ""
+github_username: viktor-pavlovic
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

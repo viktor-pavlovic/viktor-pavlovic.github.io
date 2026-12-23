@@ -1,0 +1,57 @@
+---
+layout: default
+title: Home
+nav: home
+---
+<section class="hero">
+  <div>
+    <p class="eyebrow">Personal website</p>
+    <h1>Viktor<br>Pavlovic<span class="period">.</span></h1>
+    <p class="hero-intro">A home for my projects, experience, and writing.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ '/projects/' | relative_url }}">Explore projects <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="{{ '/about/' | relative_url }}">About me</a>
+    </div>
+  </div>
+  <div class="identity-card" aria-hidden="true">
+    <span class="identity-letter">V<span>.</span></span>
+    <div class="identity-caption">
+      <span>Viktor Pavlovic</span>
+      <span>Personal site</span>
+    </div>
+  </div>
+</section>
+<section class="explore">
+  <div class="section-head"><h2>Explore</h2></div>
+  <div class="card-grid">
+    <a class="feature-card" href="{{ '/projects/' | relative_url }}">
+      <span class="feature-icon" aria-hidden="true">↗</span>
+      <h3>Projects</h3>
+      <p>Work, experiments, and things I'm building.</p>
+    </a>
+    <a class="feature-card" href="{{ '/cv/' | relative_url }}">
+      <span class="feature-icon" aria-hidden="true">↗</span>
+      <h3>CV</h3>
+      <p>Education, experience, and skills.</p>
+    </a>
+    <a class="feature-card" href="{{ '/blog/' | relative_url }}">
+      <span class="feature-icon" aria-hidden="true">↗</span>
+      <h3>Blog</h3>
+      <p>Ideas, notes, and longer-form writing.</p>
+    </a>
+  </div>
+</section>
+{% if site.posts.size > 0 %}
+<section class="recent">
+  <div class="section-head"><h2>Latest posts</h2><a href="{{ '/blog/' | relative_url }}">All posts →</a></div>
+  <div class="post-list">
+    {% for post in site.posts limit: 3 %}
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <div><h3>{{ post.title | escape }}</h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</div>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

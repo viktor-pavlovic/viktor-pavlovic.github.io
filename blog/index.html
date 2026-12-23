@@ -1,0 +1,30 @@
+---
+layout: default
+title: Blog
+nav: blog
+---
+<div class="page-heading">
+  <p class="eyebrow">Blog</p>
+  <h1>Notes &amp; ideas.</h1>
+  <p class="lede">A place for articles, reflections, and things worth sharing.</p>
+</div>
+{% if site.posts.size > 0 %}
+<div class="post-list">
+  {% for post in site.posts %}
+    <a class="post-row" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <h2>{{ post.title | escape }}</h2>
+        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      </div>
+      <span class="post-arrow" aria-hidden="true">↗</span>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <h2>First post coming soon</h2>
+  <p>Check back for new articles.</p>
+  <a class="button secondary" href="{{ '/' | relative_url }}">Back to home</a>
+</div>
+{% endif %}
